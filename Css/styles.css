@@ -1,0 +1,605 @@
+:root {
+    --bg: #0a0a0a;
+    --accent: #c8102e;
+    --text: #f1f1f1;
+    --card: #1a1a1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: #111;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+    nav a:hover {
+        color: var(--accent);
+    }
+
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../Images/chochin.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 0 1rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+    .btn:hover {
+        background: #e62a4a;
+        transform: scale(1.05);
+    }
+
+section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.card {
+    background: var(--card);
+    border: 3px solid var(--accent);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+    flex: 1 1 300px;
+    max-width: 380px;
+}
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.carousel {
+    position: relative;
+    max-width: 100%;
+    margin: 2rem auto;
+    overflow: hidden;
+    border: 4px solid var(--accent);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(200, 16, 46, 0.3);
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+}
+
+    .slide img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+    }
+
+.caption {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 10, 0.85);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(200, 16, 46, 0.95);
+    color: white;
+    border: 3px solid rgba(255,255,255,0.4);
+    font-size: 2.4rem;
+    font-weight: bold;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    user-select: none;
+}
+
+.prev {
+    left: 25px;
+}
+
+.next {
+    right: 25px;
+}
+
+    .prev:hover, .next:hover {
+        background: var(--accent);
+        transform: translateY(-50%) scale(1.15);
+        box-shadow: 0 10px 30px rgba(200, 16, 46, 0.6);
+        border-color: #fff;
+    }
+
+    .prev:focus-visible,
+    .next:focus-visible {
+        outline: 5px solid var(--accent);
+        outline-offset: 6px;
+        box-shadow: 0 0 0 8px rgba(200, 16, 46, 0.3);
+    }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+    .gallery-grid img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 3px solid var(--accent);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(200, 16, 46, 0.2);
+    }
+
+        .gallery-grid img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 25px rgba(200, 16, 46, 0.4);
+        }
+
+footer {
+    background: #111;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    nav ul {
+        gap: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .slide img {
+        height: 380px;
+    }
+
+    section {
+        padding: 3rem 1rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    .prev, .next {
+        width: 55px;
+        height: 55px;
+        font-size: 2rem;
+    }
+
+    .prev {
+        left: 15px;
+    }
+
+    .next {
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 0 1rem;
+    }
+
+    .cards {
+        gap: 1.5rem;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+}
+
+/* =========================
+   MENÚ MODERNO DINÁMICO
+========================= */
+
+.header {
+    background: rgba(17, 17, 17, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+    .header.scrolled {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        background: rgba(10, 10, 10, 0.98);
+    }
+
+.nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    transition: all 0.4s ease;
+}
+
+    .nav-menu li a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        position: relative;
+        padding: 5px 0;
+        transition: color 0.3s;
+    }
+
+        /* Línea animada debajo */
+        .nav-menu li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--accent);
+        }
+
+            .nav-menu li a:hover::after {
+                width: 100%;
+            }
+
+/* =========================
+   HEADER GLASS PREMIUM
+========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(10,10,10,0.6);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+    .header.scrolled {
+        background: rgba(10,10,10,0.95);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+/* =========================
+   NAV
+========================= */
+
+.nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+    .nav-menu li a {
+        position: relative;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        transition: 0.3s;
+        padding: 5px 0;
+    }
+
+        /* línea animada */
+        .nav-menu li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+            .nav-menu li a:hover::after {
+                width: 100%;
+            }
+
+        /* link activo */
+        .nav-menu li a.active {
+            color: var(--accent);
+        }
+
+/* =========================
+   HAMBURGER ANIMADO
+========================= */
+
+.menu-toggle {
+    display: none;
+    width: 40px;
+    height: 30px;
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+    .menu-toggle span {
+        position: absolute;
+        height: 3px;
+        width: 100%;
+        background: var(--text);
+        border-radius: 5px;
+        transition: 0.4s ease;
+    }
+
+        .menu-toggle span:nth-child(1) {
+            top: 0;
+        }
+
+        .menu-toggle span:nth-child(2) {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .menu-toggle span:nth-child(3) {
+            bottom: 0;
+        }
+
+    /* cuando está activo (X) */
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg);
+        top: 50%;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg);
+        bottom: 50%;
+    }
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        flex-direction: column;
+        background: rgba(20,20,20,0.95);
+        backdrop-filter: blur(15px);
+        padding: 1.5rem;
+        border-radius: 15px;
+        width: 200px;
+        transform: translateY(-20px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.4s ease;
+    }
+
+        .nav-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+}
+
+/* =========================
+   BIENVENIDA PRO
+========================= */
+
+.welcome {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+#welcome-text {
+    font-size: 2.2rem;
+    color: var(--accent);
+    transition: all 0.4s ease;
+    margin-bottom: 2rem;
+}
+
+    /* animación */
+    #welcome-text.hide {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+/* botones idioma */
+.lang-box {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.lang-btn {
+    background: #111;
+    border: 2px solid var(--accent);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+    .lang-btn:hover {
+        background: var(--accent);
+        transform: scale(1.05);
+    }
+
+    .lang-btn.active {
+        background: var(--accent);
+    }
